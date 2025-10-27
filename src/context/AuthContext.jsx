@@ -1,57 +1,57 @@
-import { Children, createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-const AuthContext = createContext()
+const AuthContext = createContext();
 
-export const AuthProvider = ({ Children }) => {
-    const [user, setUser] = useState(null)
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
 
-    // Load userif already logged in
-    useEffect(() => {
-        const storedUser = localStorage.getItem("user")
-        if (storedUser) setUser(JSON.parse(storedUser)) 
-    }, [])
+  // Load user if already logged in
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) setUser(JSON.parse(storedUser));
+  }, []);
 
-    const register = (email, password) => {
-        const users = JSON.parse(localStorage.getItem("users")) || []
-        const existingUser = users.find((u) => u.email === email)
+  const register = (email, password) => {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const existingUser = users.find((u) => u.email === email);
 
-        if (existingUser) {
-            alert("User already exists!")
-            return false
-        }
-
-        const newUser = { email, password }
-        users.push(newUser)
-        localStorage.setItem("users", JSON.stringify(users))
-        return true
+    if (existingUser) {
+      alert("User already exists!");
+      return false;
     }
 
-    const login = (email, password) => {
-        const users = JSON.parse(localStorage.getItem("users")) || []
-        const validUser = users.find(
-            (u) => u.email === email && u.password === password
-        )
+    const newUser = { email, password };
+    users.push(newUser);
+    localStorage.setItem("users", JSON.stringify(users));
+    return true;
+  };
 
-        if (!validUser) {
-            alert("Invalid email or password!")
-            return false 
-        }
+  const login = (email, password) => {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const validUser = users.find(
+      (u) => u.email === email && u.password === password
+    );
 
-        setUser(validUser)
-        localStorage.setItem("user", JSON.stringify(validUser))
-        return true
+    if (!validUser) {
+      alert("Invalid email or password!");
+      return false;
     }
 
-    const logout = () => {
-        setUser(null)
-        localStorage.removeItem("user")
-    }
+    setUser(validUser);
+    localStorage.setItem("user", JSON.stringify(validUser));
+    return true;
+  };
 
-    return (
-        <AuthContext.Provider value={{ user, login, register, logout }}>
-            {Children}
-        </AuthContext.Provider>
-    )
-}
+  const logout = () => {
+    setUser(null);
+    localStorage.removeItem("user");
+  };
 
-export const useAuth = () => useContext(AuthContext)
+  return (
+    <AuthContext.Provider value={{ user, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);
