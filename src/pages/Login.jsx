@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -11,83 +13,54 @@ export default function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Login form submitted:", formData);
+    const success = login(formData.email, formData.password);
+    if (success) navigate("/dashboard");
   };
 
   return (
-    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-b from-black via-gray-900 to-gray-950 px-4 sm:px-6 lg:px-8">
-
+    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-b from-black via-gray-900 to-gray-950 px-4 sm:px-6">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="w-full max-w-md bg-gray-800/70 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-xl border border-gray-700"
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-md bg-gray-800/70 p-8 rounded-2xl shadow-xl border border-gray-700"
       >
-        {/* Title */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-2 text-white">Welcome Back 👋</h1>
-          <p className="text-gray-400 text-sm sm:text-base">
-            Log in to continue your creative journey
-          </p>
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold text-white">Welcome Back 👋</h1>
+          <p className="text-gray-400">Log in to continue your journey</p>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-          {/* Email */}
-          <div>
-            <label htmlFor="email" className="block text-sm mb-2 text-gray-300">
-              Email Address
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              required
-              className="w-full p-3 sm:p-3.5 rounded-lg bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-white transition"
-            />
-          </div>
-
-          {/* Password */}
-          <div>
-            <label htmlFor="password" className="block text-sm mb-2 text-gray-300">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              required
-              className="w-full p-3 sm:p-3.5 rounded-lg bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-white transition"
-            />
-          </div>
-
-          {/* Submit Button */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            onChange={handleChange}
+            required
+            className="p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-white"
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            onChange={handleChange}
+            required
+            className="p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-white"
+          />
           <button
             type="submit"
-            className="w-full py-3 sm:py-3.5 mt-2 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-all duration-300"
+            className="w-full py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition"
           >
             Sign In
           </button>
         </form>
 
-        {/* Footer Links */}
-        <div className="text-center mt-8 text-gray-400 text-sm">
-          <p>
-            Don’t have an account?{" "}
-            <Link to="/register" className="text-white hover:underline">
-              Sign Up
-            </Link>
-          </p>
-          <p className="mt-3">
-            <Link to="/forgot-password" className="hover:underline">
-              Forgot Password?
-            </Link>
-          </p>
-        </div>
+        <p className="text-gray-400 text-sm mt-6 text-center">
+          Don’t have an account?{" "}
+          <Link to="/register" className="text-white hover:underline">
+            Sign Up
+          </Link>
+        </p>
       </motion.div>
     </div>
   );
