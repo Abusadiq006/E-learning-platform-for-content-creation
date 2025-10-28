@@ -6,24 +6,49 @@ export default function Dashboard() {
     const navigate = useNavigate()
 
     const courses = [
+        // {
+        //     title: "Photography",
+        //     description: "Master the art of capturing moments with precision and creativity.",
+        //     Image: "/public/images/a.jpg",
+        //     path: "/courses/photography",
+        // },
         {
             title: "Photography",
-            description: "Master the art of capturing moments with precision and creativity.",
-            Image: "/public/images/photography.jpg",
-            path: "/courses/photography",
-        },
-        {
-            title: "Videography",
             description: "Learn how to shoot cinematic videos that tell powerful stories.",
-            image: "/public/images/videography.jpg",
-            path: "/courses/videography",
+            image: "/public/images/photo-1.jpg",
+            path: "/courses/photo-1",
         },
         {
-            title: "Photo Editing & Production",
+            title: "Photo Shooting",
             description: "Edit and enhance your photos like a pro using modern tools and techniques.",
-            image: "/public/images/photo-edit.jpg",
+            image: "/public/images/photo-2.jpg",
             path: "/courses/photo-edit",
         },
+         {
+            title: "video Editing & Production",
+            description: "Edit and enhance your photos like a pro using modern tools and techniques.",
+            image: "/public/images/photo-edit-1.jpg",
+            path: "/courses/photo-edit",
+        },
+         {
+            title: "Photo Editing & Production",
+            description: "Edit and enhance your photos like a pro using modern tools and techniques.",
+            image: "/public/images/photo-edit-2.jpeg",
+            path: "/courses/photo-edit",
+        },
+         {
+            title: "Photo Editing & Production",
+            description: "Edit and enhance your photos like a pro using modern tools and techniques.",
+            image: "/public/images/video-1.jpg",
+            path: "/courses/photo-edit",
+        },
+         {
+            title: "Photo Editing & Production",
+            description: "Edit and enhance your photos like a pro using modern tools and techniques.",
+            image: "/public/images/video-2.jpeg",
+            path: "/courses/photo-edit",
+        },
+        
     ]
 
     return (
